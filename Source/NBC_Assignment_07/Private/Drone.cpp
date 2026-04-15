@@ -236,7 +236,7 @@ void ADrone::AirboneRotation(float DeltaTime)
 {
     float PitchTorque = (CurrentWingsRPM[0] + CurrentWingsRPM[1]) - (CurrentWingsRPM[2] + CurrentWingsRPM[3]);
     float RollTorque = (CurrentWingsRPM[0] + CurrentWingsRPM[2]) - (CurrentWingsRPM[1] + CurrentWingsRPM[3]);
-    float YawTorque = (CurrentWingsRPM[0] + CurrentWingsRPM[3]) - (CurrentWingsRPM[1] + CurrentWingsRPM[2]);
+    float YawTorque = (CurrentWingsRPM[1] + CurrentWingsRPM[2])- (CurrentWingsRPM[0] + CurrentWingsRPM[3]);
 
     RotationVelocity.Pitch += PitchTorque * RotationPower * DeltaTime;
     RotationVelocity.Roll += RollTorque * RotationPower * DeltaTime;
@@ -274,7 +274,7 @@ void ADrone::GroundedMovement(float DeltaTime)
 
 void ADrone::GroundedRotation(float DeltaTime)
 {
-    float YawTorque = (CurrentWingsRPM[0] + CurrentWingsRPM[3]) - (CurrentWingsRPM[1] + CurrentWingsRPM[2]);
+    float YawTorque = (CurrentWingsRPM[1] + CurrentWingsRPM[2])- (CurrentWingsRPM[0] + CurrentWingsRPM[3]);
 
     if (!FMath::IsNearlyZero(YawInput))
     {
